@@ -1,4 +1,4 @@
-# Digital Stamp Card
+# Stampme
 
 A modern digital loyalty stamp system built with **Go + Gin** for the backend and **Next.js** for the frontend.
 
@@ -36,7 +36,7 @@ The project helps small businesses such as coffee shops, salons, barbers, bakeri
 ---
 
 ## Core Flow
-![Digital Stamp Architecture](https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg/cloudinary-tools-uploads/gp84qjwwtc9e75s1jtdu)
+![Stampme Architecture](https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg/cloudinary-tools-uploads/gp84qjwwtc9e75s1jtdu)
 # Tech Stack
 
 
@@ -91,7 +91,7 @@ digital-stamp-card/
 
 # Backend Architecture
 
-![Digital Stamp Architecture](https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg/cloudinary-tools-uploads/wjvodaiagbrifrkt82gw)
+![Stampme Architecture](https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg/cloudinary-tools-uploads/wjvodaiagbrifrkt82gw)
 
 The Go API follows a simple layered architecture.
 
@@ -625,7 +625,7 @@ The goal of this project is to solve a simple business problem:
 
 > Small businesses need an easy way to encourage customers to return without relying on physical loyalty cards.
 
-The Digital Stamp Card provides a simple mobile web experience where customers can collect stamps and redeem rewards, while staff can manage the loyalty process from a web dashboard.
+Stampme provides a simple mobile web experience where customers can collect stamps and redeem rewards, while staff can manage the loyalty process from a web dashboard.
 
 ---
 

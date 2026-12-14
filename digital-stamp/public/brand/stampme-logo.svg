@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="64" viewBox="0 0 280 64">
+  <title>Stampme</title>
+  <rect width="64" height="64" rx="12" fill="#14B8A6"/>
+  <g transform="rotate(-8 32 32)">
+    <path d="M20 13h24a5 5 0 0 1 5 5v9a5 5 0 0 0 0 10v9a5 5 0 0 1-5 5H20a5 5 0 0 1-5-5v-9a5 5 0 0 0 0-10v-9a5 5 0 0 1 5-5Z" fill="#FFFFFF"/>
+    <path d="m23 32 6 6 12-13" fill="none" stroke="#134E4A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="80" y="43" fill="#134E4A" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="700" letter-spacing="-1.5">Stampme</text>
+</svg>

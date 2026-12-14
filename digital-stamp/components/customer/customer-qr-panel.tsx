@@ -156,16 +156,16 @@ export function CustomerQRPanel({ customerName, onStampReceived, stampCount }: C
   }
 
   return (
-    <section className="mt-6 overflow-hidden rounded-[2rem] bg-white shadow-[0_24px_70px_-30px_oklch(0.32_0.08_235/0.28)] ring-1 ring-sky-950/8">
-      <div className="flex items-start gap-4 border-b border-zinc-100 px-6 py-5 sm:px-8 sm:py-6">
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-sky-50 text-sky-700 ring-1 ring-sky-600/10">
+    <section className="mt-6 overflow-hidden rounded-lg bg-surface shadow-[0_24px_70px_-30px_oklch(0.32_0.08_175/0.28)] ring-1 ring-foreground/8">
+      <div className="flex items-start gap-4 border-b border-accent px-6 py-5 sm:px-8 sm:py-6">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-background text-foreground ring-1 ring-primary/10">
           <QrCode aria-hidden="true" className="size-5" />
         </span>
         <div>
-          <h2 className="font-semibold tracking-tight text-zinc-950 sm:text-lg">
+          <h2 className="font-semibold tracking-tight text-foreground sm:text-lg">
             QR ផ្ទាល់ខ្លួនរបស់អ្នក
           </h2>
-          <p className="mt-1 text-sm leading-6 text-zinc-600">
+          <p className="mt-1 text-sm leading-6 text-muted-foreground">
             បង្កើត QR ហើយបង្ហាញឱ្យបុគ្គលិកស្កេន ដើម្បីបន្ថែមត្រា។
           </p>
         </div>
@@ -173,20 +173,20 @@ export function CustomerQRPanel({ customerName, onStampReceived, stampCount }: C
 
       {!qr ? (
         <div className="px-6 py-7 sm:px-8 sm:py-8">
-          <div className="rounded-xl border border-dashed border-sky-200 bg-sky-50/55 px-6 py-8 text-center">
-            <span className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-white text-sky-700 shadow-sm ring-1 ring-emerald-sky/10">
+          <div className="rounded-lg border border-dashed border-border bg-background/55 px-6 py-8 text-center">
+            <span className="mx-auto flex size-16 items-center justify-center rounded-lg bg-surface text-foreground shadow-sm ring-1 ring-primary/10">
               <QrCode aria-hidden="true" className="size-8" strokeWidth={1.7} />
             </span>
-            <h3 className="mt-4 font-semibold text-zinc-950">
+            <h3 className="mt-4 font-semibold text-foreground">
               ត្រៀមទទួលត្រារបស់អ្នក?
             </h3>
-            <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-zinc-600">
+            <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-muted-foreground">
               សូមបង្កើត QR នៅពេលបុគ្គលិកត្រៀមស្កេន។ QR មានសុពលភាព 60 វិនាទី។
             </p>
           </div>
 
           <Button
-            className="mt-5 h-12 w-full rounded-xl bg-sky-700 text-white shadow-[0_10px_24px_-12px_oklch(0.5_0.15_160/0.8)] duration-150 hover:bg-sky-800 active:scale-[0.98] active:translate-y-0"
+            className="mt-5 h-12 w-full rounded-lg bg-primary text-primary-foreground shadow-[0_10px_24px_-12px_oklch(0.5_0.15_175/0.8)] duration-150 hover:bg-primary/80 active:scale-[0.98] active:translate-y-0"
             disabled={isGenerating}
             onClick={() => void handleGenerate()}
             type="button"
@@ -203,22 +203,22 @@ export function CustomerQRPanel({ customerName, onStampReceived, stampCount }: C
         <div className="px-6 py-7 sm:px-8 sm:py-8">
           <div className="flex items-center justify-between gap-3">
             <div
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ring-1 ring-inset ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ring-1 ring-inset ${
                 isExpired
                   ? "bg-red-50 text-red-700 ring-red-600/15"
-                  : "bg-sky-50 text-sky-700 ring-sky-600/15"
+                  : "bg-background text-foreground ring-primary/15"
               }`}
             >
               <span
                 aria-hidden="true"
-                className={`size-2 rounded-full ${isExpired ? "bg-red-500" : "animate-pulse bg-sky-500"}`}
+                className={`size-2 rounded-lg ${isExpired ? "bg-red-500" : "animate-pulse bg-primary"}`}
               />
               {isExpired ? "បានផុតកំណត់" : "កំពុងដំណើរការ"}
             </div>
             <div
               aria-live="polite"
               className={`flex items-center gap-1.5 text-sm font-semibold tabular-nums ${
-                secondsRemaining <= 15 ? "text-amber-700" : "text-zinc-700"
+                secondsRemaining <= 15 ? "text-amber-700" : "text-foreground"
               }`}
             >
               <Timer aria-hidden="true" className="size-4" />
@@ -226,10 +226,10 @@ export function CustomerQRPanel({ customerName, onStampReceived, stampCount }: C
             </div>
           </div>
 
-          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-zinc-100">
+          <div className="mt-3 h-1.5 overflow-hidden rounded-lg bg-accent">
             <div
-              className={`h-full rounded-full transition-[width,background-color] duration-300 ${
-                secondsRemaining <= 15 ? "bg-amber-500" : "bg-sky-600"
+              className={`h-full rounded-lg transition-[width,background-color] duration-300 ${
+                secondsRemaining <= 15 ? "bg-amber-500" : "bg-primary"
               }`}
               style={{ width: `${progress}%` }}
             />
@@ -237,14 +237,14 @@ export function CustomerQRPanel({ customerName, onStampReceived, stampCount }: C
 
           <div className="relative mx-auto mt-6 max-w-[19rem]">
             <div
-              className={`rounded-[1.75rem] bg-white p-5 shadow-[0_16px_45px_-22px_oklch(0.25_0.05_160/0.45)] ring-1 ring-zinc-950/8 transition-opacity ${
+              className={`rounded-lg bg-surface p-5 shadow-[0_16px_45px_-22px_oklch(0.25_0.05_175/0.45)] ring-1 ring-foreground/8 transition-opacity ${
                 isExpired ? "opacity-20" : "opacity-100"
               }`}
             >
               <QRCode
                 aria-label="QR សម្រាប់បុគ្គលិកស្កេន"
                 bgColor="#ffffff"
-                fgColor="#1f5b8f"
+                fgColor="#134E4A"
                 level="M"
                 size={256}
                 style={{ height: "auto", maxWidth: "100%", width: "100%" }}
@@ -255,12 +255,12 @@ export function CustomerQRPanel({ customerName, onStampReceived, stampCount }: C
 
             {isExpired && (
               <div className="absolute inset-0 flex items-center justify-center">
-                <div className="rounded-2xl bg-white px-5 py-4 text-center shadow-xl ring-1 ring-red-600/10">
+                <div className="rounded-lg bg-surface px-5 py-4 text-center shadow-xl ring-1 ring-red-600/10">
                   <CircleAlert
                     aria-hidden="true"
                     className="mx-auto size-6 text-red-600"
                   />
-                  <p className="mt-2 text-sm font-semibold text-zinc-950">
+                  <p className="mt-2 text-sm font-semibold text-foreground">
                     QR បានផុតកំណត់
                   </p>
                 </div>
@@ -269,15 +269,15 @@ export function CustomerQRPanel({ customerName, onStampReceived, stampCount }: C
           </div>
 
           <div className="mt-5 text-center">
-            <p className="font-semibold text-zinc-950">{customerName}</p>
-            <p className="mt-1 text-xs text-zinc-500">
+            <p className="font-semibold text-foreground">{customerName}</p>
+            <p className="mt-1 text-xs text-muted-foreground">
               សូមឱ្យបុគ្គលិកស្កេន QR នេះម្តងប៉ុណ្ណោះ
             </p>
           </div>
 
           <div className="mt-6 flex gap-3">
             <Button
-              className="h-11 flex-1 rounded-xl bg-sky-700 text-white transition-[background-color,transform] duration-150 hover:bg-emerald-800 active:scale-[0.97] active:translate-y-0"
+              className="h-11 flex-1 rounded-lg bg-primary text-primary-foreground transition-[background-color,transform] duration-150 hover:bg-primary/80 active:scale-[0.97] active:translate-y-0"
               disabled={isGenerating || isCancelling}
               onClick={() => void handleGenerate()}
               type="button"
@@ -291,7 +291,7 @@ export function CustomerQRPanel({ customerName, onStampReceived, stampCount }: C
             </Button>
             {!isExpired && (
               <Button
-                className="h-11 rounded-xl px-4 text-zinc-600 transition-[background-color,color,transform] duration-150 hover:bg-red-50 hover:text-red-700 active:scale-[0.96] active:translate-y-0"
+                className="h-11 rounded-lg px-4 text-muted-foreground transition-[background-color,color,transform] duration-150 hover:bg-red-50 hover:text-red-700 active:scale-[0.96] active:translate-y-0"
                 disabled={isGenerating || isCancelling}
                 onClick={() => void handleCancel()}
                 type="button"
@@ -307,7 +307,7 @@ export function CustomerQRPanel({ customerName, onStampReceived, stampCount }: C
             )}
           </div>
 
-          <div className="mt-5 flex gap-2.5 rounded-xl bg-sky-50 px-4 py-3 text-xs leading-5 text-sky-800 ring-1 ring-inset ring-sky-700/10">
+          <div className="mt-5 flex gap-2.5 rounded-lg bg-background px-4 py-3 text-xs leading-5 text-foreground ring-1 ring-inset ring-primary/10">
             <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
             កុំផ្ញើរូបថតអេក្រង់ QR នេះទៅអ្នកផ្សេង។ QR នឹងប្រើមិនបានបន្ទាប់ពីស្កេនម្តង។
           </div>
@@ -317,7 +317,7 @@ export function CustomerQRPanel({ customerName, onStampReceived, stampCount }: C
       {error && (
         <div
           aria-live="polite"
-          className="mx-6 mb-6 flex gap-2.5 rounded-xl bg-red-50 px-4 py-3 text-sm leading-5 text-red-700 ring-1 ring-inset ring-red-600/10 sm:mx-8"
+          className="mx-6 mb-6 flex gap-2.5 rounded-lg bg-red-50 px-4 py-3 text-sm leading-5 text-red-700 ring-1 ring-inset ring-red-600/10 sm:mx-8"
           role="alert"
         >
           <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />

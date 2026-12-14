@@ -1,6 +1,6 @@
-# Digital Stamp Card API Design
+# Stampme API Design
 
-This document is the API contract for the Digital Stamp Card backend. Health and customer endpoints are implemented; staff, QR, and reward endpoints remain planned for the loyalty MVP.
+This document is the API contract for the Stampme backend. Health and customer endpoints are implemented; staff, QR, and reward endpoints remain planned for the loyalty MVP.
 
 ## Base URLs
 

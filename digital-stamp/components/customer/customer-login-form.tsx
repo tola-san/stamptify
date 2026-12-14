@@ -66,12 +66,12 @@ export function CustomerLoginForm() {
   }
 
   return (
-    <Card className="w-full gap-0 rounded-3xl border-0 bg-white py-0 shadow-[0_24px_70px_-24px_oklch(0.32_0.08_235/0.35),0_2px_8px_oklch(0_0_0/0.06)] ring-1 ring-sky-950/8">
+    <Card className="w-full gap-0 rounded-lg border-0 bg-surface py-0 shadow-[0_24px_70px_-24px_oklch(0.32_0.08_175/0.35),0_2px_8px_oklch(0_0_0/0.06)] ring-1 ring-foreground/8">
       <CardHeader className="gap-2 px-6 pt-7 pb-0 sm:px-9 sm:pt-9">
-        <CardTitle className="text-2xl font-semibold tracking-tight text-zinc-950">
+        <CardTitle className="text-2xl font-semibold tracking-tight text-foreground">
           សូមស្វាគមន៍មកវិញ
         </CardTitle>
-        <CardDescription className="text-base leading-6 text-zinc-600">
+        <CardDescription className="text-base leading-6 text-muted-foreground">
           បញ្ចូលលេខទូរសព្ទដែលភ្ជាប់ជាមួយកាតត្រារបស់អ្នក។
         </CardDescription>
       </CardHeader>
@@ -79,7 +79,7 @@ export function CustomerLoginForm() {
       <CardContent className="px-6 pt-7 pb-7 sm:px-9 sm:pt-8 sm:pb-9">
         <form noValidate onSubmit={handleSubmit}>
           <label
-            className="mb-2 block text-sm font-medium text-zinc-800"
+            className="mb-2 block text-sm font-medium text-foreground"
             htmlFor="login-phone"
           >
             លេខទូរសព្ទ
@@ -87,14 +87,14 @@ export function CustomerLoginForm() {
           <div className="relative">
             <Phone
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-zinc-400"
+              className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-muted-foreground"
               strokeWidth={1.8}
             />
             <input
               aria-describedby={phoneError ? "login-phone-error" : "login-phone-hint"}
               aria-invalid={Boolean(phoneError)}
               autoComplete="tel"
-              className="h-12 w-full rounded-xl border border-zinc-200 bg-white pr-4 pl-11 text-base text-zinc-950 outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-zinc-400 hover:border-zinc-300 focus:border-sky-600 focus:ring-4 focus:ring-sky-600/12 aria-invalid:border-red-500 aria-invalid:ring-4 aria-invalid:ring-red-500/10"
+              className="h-12 w-full rounded-lg border border-border bg-surface pr-4 pl-11 text-base text-foreground outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground hover:border-border focus:border-primary focus:ring-4 focus:ring-primary/12 aria-invalid:border-red-500 aria-invalid:ring-4 aria-invalid:ring-red-500/10"
               id="login-phone"
               inputMode="tel"
               name="phone"
@@ -117,7 +117,7 @@ export function CustomerLoginForm() {
               {phoneError}
             </p>
           ) : (
-            <p className="mt-2 text-sm text-zinc-500" id="login-phone-hint">
+            <p className="mt-2 text-sm text-muted-foreground" id="login-phone-hint">
               សូមប្រើលេខកូដប្រទេសដូចគ្នានឹងពេលចុះឈ្មោះ។
             </p>
           )}
@@ -125,7 +125,7 @@ export function CustomerLoginForm() {
           {formError && (
             <div
               aria-live="polite"
-              className="mt-5 flex gap-2.5 rounded-xl bg-red-50 px-4 py-3 text-sm leading-5 text-red-700 ring-1 ring-inset ring-red-600/10"
+              className="mt-5 flex gap-2.5 rounded-lg bg-red-50 px-4 py-3 text-sm leading-5 text-red-700 ring-1 ring-inset ring-red-600/10"
               role="alert"
             >
               <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
@@ -134,7 +134,7 @@ export function CustomerLoginForm() {
           )}
 
           <Button
-            className="mt-7 h-12 w-full rounded-xl bg-sky-700 px-5 text-base font-semibold text-white shadow-[0_10px_24px_-12px_oklch(0.5_0.15_240/0.8)] transition-[background-color,box-shadow,transform] duration-150 hover:bg-sky-800 active:scale-[0.96] active:translate-y-0"
+            className="mt-7 h-12 w-full rounded-lg bg-primary px-5 text-base font-semibold text-primary-foreground shadow-[0_10px_24px_-12px_oklch(0.5_0.15_175/0.8)] transition-[background-color,box-shadow,transform] duration-150 hover:bg-primary/80 active:scale-[0.96] active:translate-y-0"
             disabled={isSubmitting}
             type="submit"
           >
@@ -151,10 +151,10 @@ export function CustomerLoginForm() {
             )}
           </Button>
 
-          <p className="mt-6 text-center text-sm text-zinc-600">
+          <p className="mt-6 text-center text-sm text-muted-foreground">
             អតិថិជនថ្មី?{" "}
             <Link
-              className="font-semibold text-sky-700 underline-offset-4 hover:underline focus-visible:rounded-sm focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-sky-600/15"
+              className="font-semibold text-foreground underline-offset-4 hover:underline focus-visible:rounded-lg focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/15"
               href="/register"
             >
               បង្កើតកាតត្រា

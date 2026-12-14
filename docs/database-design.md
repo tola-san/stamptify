@@ -1,6 +1,6 @@
 # Database design
 
-The Digital Stamp Card MVP uses MySQL UUID string primary keys and stores only hashes of authentication and QR tokens.
+The Stampme MVP uses MySQL UUID string primary keys and stores only hashes of authentication and QR tokens.
 
 ## Relationships
 
