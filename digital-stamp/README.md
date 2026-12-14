@@ -1,6 +1,6 @@
-# Digital Stamp Frontend
+# Stampme Frontend
 
-The customer and staff web experience for Digital Stamp Card, built with Next.js 16, React 19, TypeScript, and Tailwind CSS.
+The customer and staff web experience for Stampme, built with Next.js 16, React 19, TypeScript, and Tailwind CSS.
 
 ## Local development
 

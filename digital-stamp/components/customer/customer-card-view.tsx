@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand-logo";
 import { useRouter } from "next/navigation";
 import confetti from "canvas-confetti";
 import {
@@ -55,7 +56,7 @@ function RewardCelebration({ onClose, requiredStamps }: { onClose: () => void; r
 
     if (!prefersReducedMotion) {
       const options = {
-        colors: ["#f59e0b", "#0ea5e9", "#10b981", "#6366f1"],
+        colors: ["#14B8A6", "#99F6E4", "#134E4A", "#FFFFFF"],
         disableForReducedMotion: true,
         origin: { y: 0.62 },
         spread: 75,
@@ -79,7 +80,7 @@ function RewardCelebration({ onClose, requiredStamps }: { onClose: () => void; r
   return (
     <motion.div
       animate={{ opacity: 1 }}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/55 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/55 p-4 backdrop-blur-sm"
       exit={{ opacity: 0 }}
       initial={{ opacity: 0 }}
       onMouseDown={(event) => {
@@ -91,7 +92,7 @@ function RewardCelebration({ onClose, requiredStamps }: { onClose: () => void; r
         aria-labelledby="reward-title"
         aria-modal="true"
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        className="relative w-full max-w-sm rounded-[2rem] bg-white p-7 text-center shadow-[0_32px_90px_-24px_oklch(0.2_0.06_240/0.55)] ring-1 ring-black/10 sm:p-8"
+        className="relative w-full max-w-sm rounded-lg bg-surface p-7 text-center shadow-[0_32px_90px_-24px_oklch(0.2_0.06_175/0.55)] ring-1 ring-black/10 sm:p-8"
         exit={{ opacity: 0, scale: 0.98, y: 4 }}
         initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.96, y: 8 }}
         role="dialog"
@@ -99,7 +100,7 @@ function RewardCelebration({ onClose, requiredStamps }: { onClose: () => void; r
       >
         <button
           aria-label="បិទ"
-          className="absolute top-4 right-4 flex size-10 items-center justify-center rounded-xl text-zinc-500 outline-none transition-[background-color,color,transform] duration-150 hover:bg-zinc-100 hover:text-zinc-950 focus-visible:ring-4 focus-visible:ring-sky-600/15 active:scale-[0.96]"
+          className="absolute top-4 right-4 flex size-10 items-center justify-center rounded-lg text-muted-foreground outline-none transition-[background-color,color,transform] duration-150 hover:bg-accent hover:text-foreground focus-visible:ring-4 focus-visible:ring-primary/15 active:scale-[0.96]"
           onClick={onClose}
           type="button"
         >
@@ -108,7 +109,7 @@ function RewardCelebration({ onClose, requiredStamps }: { onClose: () => void; r
 
         <motion.div
           animate={{ filter: "blur(0px)", opacity: 1, rotate: 0, scale: 1 }}
-          className="mx-auto flex size-20 items-center justify-center rounded-3xl bg-amber-300 text-amber-950 shadow-[0_18px_38px_-16px_oklch(0.75_0.17_75/0.9)]"
+          className="mx-auto flex size-20 items-center justify-center rounded-lg bg-accent text-foreground shadow-[0_18px_38px_-16px_oklch(0.75_0.17_175/0.9)]"
           initial={prefersReducedMotion ? false : { filter: "blur(4px)", opacity: 0, rotate: -8, scale: 0.25 }}
           transition={{ type: "spring", duration: 0.3, bounce: 0, delay: 0.1 }}
         >
@@ -116,15 +117,15 @@ function RewardCelebration({ onClose, requiredStamps }: { onClose: () => void; r
         </motion.div>
 
         <p className="mt-6 text-sm font-semibold tracking-wide text-amber-700 uppercase">អបអរសាទរ!</p>
-        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-950" id="reward-title">
+        <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground" id="reward-title">
           រង្វាន់របស់អ្នករួចរាល់ហើយ
         </h2>
-        <p className="mt-3 text-sm leading-6 text-zinc-600">
+        <p className="mt-3 text-sm leading-6 text-muted-foreground">
           អ្នកបានប្រមូលគ្រប់ {requiredStamps} ត្រា។ សូមបង្ហាញអេក្រង់នេះដល់បុគ្គលិក ដើម្បីប្តូរយករង្វាន់។
         </p>
 
         <Button
-          className="mt-7 h-12 w-full rounded-xl bg-sky-700 font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-sky-800 active:scale-[0.96] active:translate-y-0"
+          className="mt-7 h-12 w-full rounded-lg bg-primary font-semibold text-primary-foreground transition-[background-color,transform] duration-150 hover:bg-primary/80 active:scale-[0.96] active:translate-y-0"
           onClick={onClose}
           type="button"
         >
@@ -229,7 +230,7 @@ export function CustomerCardView() {
   if (isLoading) {
     return (
       <div className="flex min-h-[65vh] items-center justify-center" role="status">
-        <div className="flex flex-col items-center gap-3 text-sky-800">
+        <div className="flex flex-col items-center gap-3 text-foreground">
           <LoaderCircle aria-hidden="true" className="size-8 animate-spin" />
           <p className="text-sm font-medium">កំពុងបង្ហាញកាតត្រារបស់អ្នក…</p>
         </div>
@@ -240,16 +241,16 @@ export function CustomerCardView() {
   if (!data) {
     return (
       <div className="mx-auto flex min-h-[65vh] max-w-md items-center px-5 text-center">
-        <div className="w-full rounded-3xl bg-white p-8 shadow-[0_24px_70px_-24px_oklch(0.32_0.08_235/0.3)] ring-1 ring-sky-950/8">
+        <div className="w-full rounded-lg bg-surface p-8 shadow-[0_24px_70px_-24px_oklch(0.32_0.08_175/0.3)] ring-1 ring-foreground/8">
           <CircleAlert aria-hidden="true" className="mx-auto size-10 text-red-600" />
-          <h1 className="mt-4 text-2xl font-semibold text-zinc-950">
+          <h1 className="mt-4 text-2xl font-semibold text-foreground">
             មិនអាចបង្ហាញកាតបានទេ
           </h1>
-          <p className="mt-2 text-sm leading-6 text-zinc-600">
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
             {error || "មិនអាចបង្ហាញកាតត្រារបស់អ្នកបានទេ។"}
           </p>
           <Button
-            className="mt-6 h-11 w-full rounded-xl bg-sky-700 text-white transition-[background-color,transform] duration-150 hover:bg-sky-800 active:scale-[0.96] active:translate-y-0"
+            className="mt-6 h-11 w-full rounded-lg bg-primary text-primary-foreground transition-[background-color,transform] duration-150 hover:bg-primary/80 active:scale-[0.96] active:translate-y-0"
             onClick={() => void handleRetry()}
             type="button"
           >
@@ -269,32 +270,27 @@ export function CustomerCardView() {
   const rewardReady = card.stamp_count >= requiredStamps;
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#f3f8fc] text-zinc-950">
+    <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
       <div
         aria-hidden="true"
-        className="absolute -top-52 -right-40 size-[34rem] rounded-full bg-sky-200/50 blur-3xl"
+        className="absolute -top-52 -right-40 size-[34rem] rounded-lg bg-accent/50 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="absolute -bottom-52 -left-40 size-[34rem] rounded-full bg-amber-100/75 blur-3xl"
+        className="absolute -bottom-52 -left-40 size-[34rem] rounded-lg bg-accent/75 blur-3xl"
       />
 
       <div className="relative mx-auto min-h-screen w-full max-w-5xl px-5 py-6 sm:px-8 lg:px-10">
         <header className="flex items-center justify-between">
           <Link
-            className="group flex items-center gap-2.5 rounded-xl outline-none focus-visible:ring-4 focus-visible:ring-sky-600/15"
+            className="group flex items-center gap-2.5 rounded-lg outline-none focus-visible:ring-4 focus-visible:ring-primary/15"
             href="/"
           >
-            <span className="flex size-10 items-center justify-center rounded-xl bg-sky-700 text-white shadow-sm transition-transform duration-150 group-hover:-rotate-3">
-              <Gift aria-hidden="true" className="size-5" strokeWidth={2} />
-            </span>
-            <span className="text-sm font-semibold tracking-tight sm:text-base">
-              កាតត្រាឌីជីថល
-            </span>
+            <BrandLogo />
           </Link>
 
           <Button
-            className="rounded-xl text-zinc-600 transition-[background-color,color,transform] duration-150 hover:bg-white hover:text-zinc-950 active:scale-[0.96] active:translate-y-0"
+            className="rounded-lg text-muted-foreground transition-[background-color,color,transform] duration-150 hover:bg-surface hover:text-foreground active:scale-[0.96] active:translate-y-0"
             disabled={isLoggingOut}
             onClick={() => void handleLogout()}
             size="lg"
@@ -312,25 +308,25 @@ export function CustomerCardView() {
 
         <section className="mx-auto max-w-2xl py-12 sm:py-16">
           <div className="mb-7">
-            <p className="text-sm font-semibold tracking-wide text-sky-700 uppercase">
+            <p className="text-sm font-semibold tracking-wide text-foreground uppercase">
               កាតអតិថិជន
             </p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
               សួស្តី {customer.name}
             </h1>
-            <p className="mt-2 text-zinc-600">ដំណើរឆ្ពោះទៅរករង្វាន់របស់អ្នកបានធ្វើបច្ចុប្បន្នភាព។</p>
+            <p className="mt-2 text-muted-foreground">ដំណើរឆ្ពោះទៅរករង្វាន់របស់អ្នកបានធ្វើបច្ចុប្បន្នភាព។</p>
           </div>
 
-          <div className="overflow-hidden rounded-[2rem] bg-sky-800 text-white shadow-[0_30px_80px_-28px_oklch(0.32_0.1_235/0.75),0_3px_10px_oklch(0_0_0/0.12)] ring-1 ring-white/10">
+          <div className="overflow-hidden rounded-lg bg-foreground text-white shadow-[0_30px_80px_-28px_oklch(0.32_0.1_175/0.75),0_3px_10px_oklch(0_0_0/0.12)] ring-1 ring-white/10">
             <div className="relative p-6 sm:p-9">
               <div
                 aria-hidden="true"
-                className="absolute -top-24 -right-20 size-64 rounded-full bg-sky-400/20 blur-3xl"
+                className="absolute -top-24 -right-20 size-64 rounded-lg bg-accent/20 blur-3xl"
               />
 
               <div className="relative flex items-start justify-between gap-6">
                 <div>
-                  <div className="flex items-center gap-2 text-sky-100">
+                  <div className="flex items-center gap-2 text-accent">
                     <Coffee aria-hidden="true" className="size-5" strokeWidth={1.8} />
                     <span className="text-sm font-semibold tracking-wide uppercase">
                       រង្វាន់កាហ្វេ
@@ -339,13 +335,13 @@ export function CustomerCardView() {
                   <p className="mt-3 text-2xl font-semibold tracking-tight">
                     {customer.name}
                   </p>
-                  <p className="mt-1 text-sm text-sky-100/75">{customer.phone}</p>
+                  <p className="mt-1 text-sm text-accent/75">{customer.phone}</p>
                 </div>
-                <div className="rounded-2xl bg-white/10 px-4 py-3 text-right ring-1 ring-white/15 backdrop-blur-sm">
+                <div className="rounded-lg bg-surface/10 px-4 py-3 text-right ring-1 ring-white/15 backdrop-blur-sm">
                   <p className="text-3xl font-semibold tabular-nums">
                     {card.stamp_count}
                   </p>
-                  <p className="text-xs font-medium text-sky-100/75">ត្រា</p>
+                  <p className="text-xs font-medium text-accent/75">ត្រា</p>
                 </div>
               </div>
 
@@ -356,10 +352,10 @@ export function CustomerCardView() {
                   return (
                     <div
                       aria-label={`ត្រាទី ${index + 1}: ${isCollected ? "បានប្រមូល" : "មិនទាន់មាន"}`}
-                      className={`relative flex aspect-square items-center justify-center rounded-full ring-1 transition-[background-color,color,box-shadow,transform] duration-150 ${
+                      className={`relative flex aspect-square items-center justify-center rounded-lg ring-1 transition-[background-color,color,box-shadow,transform] duration-150 ${
                         isCollected
-                          ? "bg-amber-300 text-sky-950 shadow-[inset_0_1px_0_oklch(1_0_0/0.5),0_8px_20px_-12px_oklch(0.8_0.15_80/0.9)] ring-amber-100/70"
-                          : "bg-white/8 text-white/35 ring-white/18"
+                          ? "bg-accent text-foreground shadow-[inset_0_1px_0_oklch(1_0_0/0.5),0_8px_20px_-12px_oklch(0.8_0.15_175/0.9)] ring-accent/70"
+                          : "bg-surface/8 text-white/35 ring-white/18"
                       }`}
                       key={index}
                     >
@@ -370,10 +366,10 @@ export function CustomerCardView() {
                       />
                       <span
                         aria-hidden="true"
-                        className={`absolute right-[13%] bottom-[10%] flex size-5 items-center justify-center rounded-full text-[0.65rem] font-semibold tabular-nums sm:size-6 sm:text-xs ${
+                        className={`absolute right-[13%] bottom-[10%] flex size-5 items-center justify-center rounded-lg text-[0.65rem] font-semibold tabular-nums sm:size-6 sm:text-xs ${
                           isCollected
-                            ? "bg-sky-950/12 text-sky-950/70"
-                            : "bg-white/8 text-white/45"
+                            ? "bg-foreground/12 text-foreground/70"
+                            : "bg-surface/8 text-white/45"
                         }`}
                       >
                         {index + 1}
@@ -384,7 +380,7 @@ export function CustomerCardView() {
               </div>
 
               <div className="relative mt-8">
-                <div className="flex items-center justify-between text-xs font-medium text-sky-100/80">
+                <div className="flex items-center justify-between text-xs font-medium text-accent/80">
                   <span>បានបំពេញ {progress}%</span>
                   <span>{requiredStamps} ត្រា ដើម្បីទទួលរង្វាន់</span>
                 </div>
@@ -393,11 +389,11 @@ export function CustomerCardView() {
                   aria-valuemax={100}
                   aria-valuemin={0}
                   aria-valuenow={progress}
-                  className="mt-2 h-2 overflow-hidden rounded-full bg-black/20 ring-1 ring-white/10"
+                  className="mt-2 h-2 overflow-hidden rounded-lg bg-black/20 ring-1 ring-white/10"
                   role="progressbar"
                 >
                   <div
-                    className="h-full rounded-full bg-amber-300 transition-[width] duration-500 ease-out"
+                    className="h-full rounded-lg bg-accent transition-[width] duration-500 ease-out"
                     style={{ width: `${progress}%` }}
                   />
                 </div>
@@ -405,7 +401,7 @@ export function CustomerCardView() {
             </div>
 
             <div className="flex items-center gap-3 border-t border-white/10 bg-black/10 px-6 py-5 sm:px-9">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-amber-200 ring-1 ring-white/10">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface/10 text-amber-200 ring-1 ring-white/10">
                 <Sparkles aria-hidden="true" className="size-5" />
               </span>
               <div>
@@ -414,7 +410,7 @@ export function CustomerCardView() {
                     ? "រង្វាន់របស់អ្នករួចរាល់ហើយ"
                     : `នៅសល់ ${stampsRemaining} ត្រាទៀត ដើម្បីទទួលរង្វាន់`}
                 </p>
-                <p className="mt-0.5 text-sm text-sky-100/70">
+                <p className="mt-0.5 text-sm text-accent/70">
                   {rewardReady
                     ? "សូមប្រាប់បុគ្គលិកដើម្បីប្តូរយករង្វាន់នៅពេលអ្នកមកលើកក្រោយ។"
                     : "បង្ហាញកាតនេះពេលមកហាង ដើម្បីបន្តប្រមូលត្រា។"}
@@ -432,7 +428,7 @@ export function CustomerCardView() {
           {error && (
             <div
               aria-live="polite"
-              className="mt-5 flex gap-2.5 rounded-xl bg-red-50 px-4 py-3 text-sm leading-5 text-red-700 ring-1 ring-inset ring-red-600/10"
+              className="mt-5 flex gap-2.5 rounded-lg bg-red-50 px-4 py-3 text-sm leading-5 text-red-700 ring-1 ring-inset ring-red-600/10"
               role="alert"
             >
               <CircleAlert aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
